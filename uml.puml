@@ -1,12 +1,56 @@
 @startuml
 
 
-enum Mode{
-	MENU_PRINCIPAL,
+enum MODE{
+	MENU,
 	PLAYING,
 }
-class Jeu {
-	+mode : Mode
+
+enum BIOME{
+	FORET,
+	OCEAN,
+	DESERT,
+	MONTAGNE,
+	SAVANNE,
+}
+
+enum BOIS_TYPE{
+	BOULEAU,
+	CHENE,
+	EPICEA,
+}
+
+
+enum GAME_MENU{
+	MENU_PRINCIPAL,
+
+}
+
+enum MESSAGE{
+
+}
+
+
+
+class AppState{
+	+jeu : Game
+}
+
+class Menu{
+	+menu : GAME_MENU,
+
+}
+
+
+class Game {
+	+mode : MODE
+	+activeWorld : World
+}
+
+class World{
+	+map : Map
+	+name : String
+	+isInit : bool
 }
 
 class Map{
@@ -18,6 +62,7 @@ class Map{
 
 class Chunk{
 	+structure : Structure
+	+biome : BIOME
 	+x : u16
 	+y : u16
 
@@ -30,9 +75,95 @@ class Chunk{
 }
 
 
-class Structure{
+interface Structure{
+	+x : u16
+	+y : u16
 }
 
+' heritage Structure
+class Mine{ 
+	+niveau : u8
+}
+
+class Entrepot{ 
+	+bois : u8
+	+fer : u8
+	+diamand : u8
+
+	maxRessource : u8
+	niveau : u8
+}
+
+class HotelVille{ 
+	+bois : u8
+	+fer : u8
+	+diamand : u8
+
+	maxRessource : u8
+}
+
+class Mine{ 
+	+niveau : u8
+}
+
+
+' heritage Structure
+class Arbre{ 
+	+bois : u8
+	+type : ARBRE_TYPE
+}
+
+interface Animal{
+	+vie : u8
+	+faim : u8
+	+soif : u8
+	+age : u8
+	+esperance : u8
+}
+
+'heritage Animal
+class Vache{
+
+}
+
+'heritage Animal
+class Cochon{
+
+}
+
+'heritage Animal
+class Poule{
+
+}
+
+'heritage Animal
+class Humain{
+
+}
+
+
+Structure <|.. Mine
+Structure <|.. Arbre
+Structure <|.. HotelVille
+Structure <|.. Entrepot
+
+Animal <|.. Vache
+Animal <|.. Cochon
+Animal <|.. Poule
+Animal <|.. Humain
+
+
+AppState *--Game
+Game *-- World
+Game *-- Menu
+World *-- Map
+Map *-- Chunk
+Chunk *-- Structure
+
+Game ..> MODE
+Chunk ..> BIOME
+Arbre ..> BOIS_TYPE
+Game ..> GAME_MENU
 
 
 @enduml
