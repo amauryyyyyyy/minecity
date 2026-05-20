@@ -1,0 +1,38 @@
+@startuml
+
+
+enum Mode{
+	MENU_PRINCIPAL,
+	PLAYING,
+}
+class Jeu {
+	+mode : Mode
+}
+
+class Map{
+	+x : u16
+	+y : u16
+	+listChunk : Vec<Vec<Chunk>>
+}
+
+
+class Chunk{
+	+structure : Structure
+	+x : u16
+	+y : u16
+
+	+charbon : u8
+	+fer : u8
+	+cuivre : u8
+	+diamand : u8
+
+	+humidite : u8
+}
+
+
+class Structure{
+}
+
+
+
+@enduml
